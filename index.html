@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curso MONUEM/ERESP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<meta name="description" content="Curso sobre o Modelo das Nações Unidas para Universidades e para o Ensino Médio (MONUEM/ERESP): apresentação para estudantes e professores, 7 módulos e 22 vídeos.">
+<meta property="og:title" content="Curso MONUEM/ERESP">
+<meta property="og:description" content="Curso do Modelo das Nações Unidas para o Ensino Médio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%233563e9%27/%3E%3Cg fill=%27none%27 stroke=%27white%27 stroke-width=%272%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27/%3E%3Cpath d=%27M7 16h18M16 7c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <span class="logo"><i data-ic="globe"></i></span>
+      MONUEM/ERESP <small>Curso</small>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#inicio" data-nav="inicio"><i data-ic="home"></i><span>Início</span></a>
+      <a href="#videos" data-nav="videos"><i data-ic="video"></i><span>Vídeos</span></a>
+      <a href="#curso" data-nav="curso" id="navCurso"><i data-ic="lock" id="navCursoIc"></i><span>Área do curso</span></a>
+      <a href="assets/ebook-monuem.pdf" class="nav-pdf" target="_blank" rel="noopener" title="Abrir o e-book do curso (PDF)"><i data-ic="file"></i><span>E-book (PDF)</span></a>
+      <button class="search-btn" id="searchBtn" type="button" aria-label="Buscar no site"><i data-ic="search"></i><span>Buscar</span><kbd>Ctrl K</kbd></button>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="role-chip" id="roleChip" hidden><i data-ic="user" id="roleIcon"></i><span id="roleName">Perfil</span></span>
+      <button class="icon-btn" id="logoutBtn" type="button" aria-label="Sair da área do curso" title="Sair" hidden><i data-ic="logout"></i></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Alternar modo escuro"><i data-ic="moon" id="themeIcon"></i></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= PÁGINA PRINCIPAL (PÚBLICA) ================= -->
+<div class="view" id="v-inicio" hidden>
+  <section class="hero dots">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i data-ic="landmark"></i>Modelo das Nações Unidas · Ensino Médio</span>
+        <h1>Diplomacia se aprende <em>debatendo.</em></h1>
+        <p class="hero-lede">O MONUEM transforma a sala de aula em uma assembleia da ONU. Assista aos vídeos do curso MONUEM/ERESP e conheça como o modelo funciona nas escolas.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#videos"><i data-ic="video"></i>Assistir aos vídeos</a>
+          <a class="btn btn-line" href="#curso"><i data-ic="lock"></i>Área do curso</a>
+          <a class="btn btn-line" href="assets/ebook-monuem.pdf" target="_blank" rel="noopener"><i data-ic="file"></i>E-book (PDF)</a>
+        </div>
+        <div class="hero-stats">
+          <span><i data-ic="video"></i><b>22</b> vídeos</span>
+          <span><i data-ic="layers"></i><b>7</b> módulos</span>
+          <span><i data-ic="calendar"></i><b>15</b> aulas</span>
+          <span><i data-ic="target"></i><b>17</b> ODS</span>
+        </div>
+      </div>
+      <div class="hero-media"><div id="homePlayer"></div></div>
+    </div>
+  </section>
+
+  <!-- Chamada para entrar: só aparece para quem ainda não entrou na área do curso -->
+  <section class="nudge-band" id="loginNudge" hidden>
+    <div class="wrap">
+      <div class="nudge">
+        <div class="nudge-steps" aria-hidden="true">
+          <span><i data-ic="key"></i></span><span><i data-ic="layers"></i></span><span><i data-ic="target"></i></span><span><i data-ic="award"></i></span>
+        </div>
+        <div class="nudge-txt">
+          <b>Vai fazer o curso? Entre antes de começar.</b>
+          <p>Sem entrar, você só assiste aos vídeos. Entrando, o site marca os módulos que você concluiu, guarda os exercícios e libera o seu certificado no final.</p>
+        </div>
+        <a class="btn btn-primary" href="#entrar"><i data-ic="key"></i>Clique aqui para registrar o seu progresso</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="videos-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><i data-ic="video"></i>Vídeos do curso</span>
+        <h2>Todos os vídeos, abertos para todos</h2>
+        <p>Organizados por módulo. Escolha um tema ou veja tudo.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por módulo" id="filters"></div>
+      <div class="vgrid" id="videoLib"></div>
+    </div>
+  </section>
+
+  <!-- Videoaulas prontas para o professor passar em sala.
+       Para trocar a playlist, mude o código em data-list (é o que vem depois de "list=" no link do YouTube). -->
+  <section class="band soft" id="videoaulas-sec">
+    <div class="wrap aulas">
+      <div class="aulas-txt">
+        <span class="kicker"><i data-ic="presentation"></i>Videoaulas para a sala de aula</span>
+        <h2>Dez aulas prontas para passar para a turma</h2>
+        <p>Videoaulas sobre os temas do MONUEM, gravadas para exibir em sala. Elas não ensinam a dar aula: são o próprio conteúdo, para o professor usar quando quiser.</p>
+        <ul class="aulas-tips">
+          <li><i data-ic="play"></i><span>Aperte o play e use o botão de lista, no canto do player, para escolher a aula.</span></li>
+          <li><i data-ic="presentation"></i><span>No projetor, use a tela cheia do player.</span></li>
+        </ul>
+        <a class="btn btn-line" href="https://www.youtube.com/playlist?list=PLJWEMdcLwxRnuANbPv__k1fQHLRhstfGl" target="_blank" rel="noopener"><i data-ic="video"></i>Abrir a playlist no YouTube</a>
+      </div>
+      <div class="playlist" id="playlist" data-list="PLJWEMdcLwxRnuANbPv__k1fQHLRhstfGl" data-t="MONUEM Online: curso completo" data-sub="Playlist · 10 videoaulas"></div>
+    </div>
+  </section>
+
+  <section class="band access-band">
+    <div class="wrap">
+      <div class="access">
+        <div class="access-txt">
+          <span class="kicker"><i data-ic="lock"></i>Área do curso</span>
+          <h2>Estudante ou professor?</h2>
+          <p>Entre com a senha que você recebeu para acessar os 7 módulos, os exercícios, os planos de aula e a busca no conteúdo. Seu progresso fica registrado e, ao terminar, você emite o certificado.</p>
+        </div>
+        <div class="access-cards">
+          <a class="access-card" href="#curso"><span class="mc-ic" style="--m:#3563e9"><i data-ic="cap"></i></span><span><b>Área do estudante</b><small>Conteúdo para representar um país e debater</small></span><i data-ic="arrow"></i></a>
+          <a class="access-card" href="#curso"><span class="mc-ic" style="--m:#7c4ddb"><i data-ic="presentation"></i></span><span><b>Área do professor</b><small>Metodologia, planos de aula e simulação</small></span><i data-ic="arrow"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div class="view" id="v-entrar" hidden>
+  <section class="split">
+    <div class="split-art" aria-hidden="true">
+      <div class="art-inner">
+        <canvas class="globe" data-globe></canvas>
+        <span class="plate p1"><i style="background:#2e8540"></i>Brasil</span>
+        <span class="plate p2"><i style="background:#e11d48"></i>Japão</span>
+        <span class="plate p3"><i style="background:#3563e9"></i>Assembleia Geral</span>
+        <span class="plate p4"><i style="background:#c46a00"></i>Índia</span>
+        <span class="plate p5"><i style="background:#7c4ddb"></i>Quênia</span>
+      </div>
+      <p class="art-cap">193 países · 6 órgãos principais · 17 ODS</p>
+    </div>
+    <div class="split-content">
+      <div class="split-inner">
+        <span class="badge"><i data-ic="lock"></i>Área do curso</span>
+        <h1>Entre no <span>MONUEM/ERESP</span></h1>
+        <p class="gate-lede">Use a senha que você recebeu do seu professor ou da coordenação. Depois de entrar, o site registra o seu progresso e libera o certificado quando você terminar os 7 módulos.</p>
+        <form class="login" id="loginForm" novalidate>
+          <label for="pw">Senha de acesso</label>
+          <div class="pw-row">
+            <i data-ic="key"></i>
+            <input id="pw" name="pw" type="password" autocomplete="current-password" placeholder="Digite a senha" required>
+            <button type="button" class="pw-eye" id="pwEye" aria-label="Mostrar senha"><i data-ic="eye"></i></button>
+          </div>
+          <p class="login-err" id="loginErr" role="alert" hidden><i data-ic="alert"></i>Senha incorreta. Confira com quem enviou a senha e tente de novo.</p>
+          <button class="btn btn-primary btn-wide" type="submit">Entrar <i data-ic="arrow"></i></button>
+        </form>
+        <div class="login-help">
+          <div><span class="mc-ic" style="--m:#3563e9"><i data-ic="cap"></i></span><span><b>Estudantes</b><small>Usam a senha da turma</small></span></div>
+          <div><span class="mc-ic" style="--m:#7c4ddb"><i data-ic="presentation"></i></span><span><b>Professores</b><small>Usam a senha docente</small></span></div>
+        </div>
+        <a class="back-link" href="#inicio"><i data-ic="arrowL"></i>Voltar para os vídeos</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ÁREA DO CURSO (APÓS LOGIN) ================= -->
+<div class="view" id="v-curso" hidden>
+  <section class="hero dots course-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i data-ic="user" id="pillIcon"></i><span data-r="pill"></span></span>
+        <h1 data-r="title"></h1>
+        <p class="hero-lede" data-r="lede"></p>
+        <div class="cta" data-r="cta"></div>
+        <div class="hero-stats">
+          <span><i data-ic="layers"></i><b>7</b> módulos</span>
+          <span><i data-ic="video"></i><b>22</b> vídeos</span>
+          <span><i data-ic="calendar"></i><b>15</b> aulas</span>
+          <span><i data-ic="target"></i><b>17</b> ODS</span>
+        </div>
+      </div>
+      <div class="hero-media"><div id="heroPlayer"></div></div>
+    </div>
+  </section>
+
+  <section class="band" id="apresentacao">
+    <div class="wrap">
+      <div class="panel" id="p-aluno" hidden>
+        <div class="prose">
+          <span class="kicker"><i data-ic="cap"></i>Apresentação para estudantes</span>
+          <h2 class="big">O que você vai viver no MONUEM</h2>
+          <p>O MONUEM promove a simulação de debates próprios da agenda da Organização das Nações Unidas (ONU) entre estudantes de nível superior e médio, em instituições públicas e privadas.</p>
+          <p>Você vai representar um país, estudar a posição dele sobre temas internacionais e debater com outras delegações. Aos poucos, os temas internacionais ganham sentido, porque você percebe como eles afetam sua vida e seus projetos pessoais e profissionais.</p>
+          <p>Assim como na diplomacia, a ideia é buscar <strong>soluções cooperativas e negociadas</strong>. Você desenvolve competências que servem para a vida toda: negociação, trabalho em equipe e pensamento crítico.</p>
+          <div class="note imp">
+            <strong>Importante</strong>
+            <p>A <b>simulação de encerramento</b>, também chamada de <b>culminância</b>, é o momento mais importante da disciplina. O tema trabalhado no semestre é debatido entre os alunos para pensar formas de contribuir com a solução do problema. Ela também é a avaliação final.</p>
+          </div>
+        </div>
+        <aside class="skills">
+          <h3>Competências que você vai treinar</h3>
+          <ul class="skill-list">
+            <li><i data-ic="mic"></i><span><b>Oratória</b><small>Falar com clareza diante da assembleia</small></span></li>
+            <li><i data-ic="ear"></i><span><b>Escuta ativa</b><small>Entender a posição das outras delegações</small></span></li>
+            <li><i data-ic="handshake"></i><span><b>Negociação</b><small>Construir acordos e alianças</small></span></li>
+            <li><i data-ic="search"></i><span><b>Pesquisa</b><small>Estudar o país que você representa</small></span></li>
+            <li><i data-ic="bulb"></i><span><b>Pensamento crítico</b><small>Avaliar argumentos e fontes</small></span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="panel" id="p-professor" hidden>
+        <div class="prose">
+          <span class="kicker"><i data-ic="presentation"></i>Apresentação para professores</span>
+          <h2 class="big">O MONUEM como disciplina</h2>
+          <p>Fruto de uma iniciativa do Ministério das Relações Exteriores do Brasil (MRE), o MONUEM difunde temas de relações internacionais entre estudantes do ensino médio de escolas públicas e incentiva a reflexão sobre questões internacionais contemporâneas.</p>
+          <p>Como disciplina escolar, ele desenvolve as aprendizagens e habilidades para participar de uma simulação conforme o Modelo das Nações Unidas: a estrutura da ONU, os temas tratados e as formas de debate. Os alunos avançam dos conceitos básicos do sistema internacional até simulações cada vez mais complexas.</p>
+          <p>Neste curso você encontra a metodologia, os planos das três unidades, os conteúdos de apoio sobre ONU e Relações Internacionais e tudo o que é preciso para organizar a culminância.</p>
+          <div class="note imp">
+            <strong>Importante</strong>
+            <p>Desde 2018, o modelo é aplicado com alunos do ensino médio da rede pública estadual de São Paulo, como disciplina <b>eletiva</b> em escolas de regime integral, com duração de um semestre e aulas semanais até a simulação de encerramento.</p>
+          </div>
+        </div>
+        <aside class="skills">
+          <h3>A disciplina em números</h3>
+          <div class="stats">
+            <div><b>15</b><span>aulas no semestre<small>Da apresentação à culminância</small></span></div>
+            <div><b>3</b><span>unidades<small>Conceitos gerais, técnicas de simulação e temas contemporâneos</small></span></div>
+            <div><b>2018</b><span>na rede estadual de SP<small>Eletiva em escolas de tempo integral</small></span></div>
+          </div>
+          <a class="btn btn-line" href="assets/ebook-monuem.pdf" target="_blank" rel="noopener"><i data-ic="file"></i>Abrir o e-book (PDF)</a>
+          <a class="btn btn-line" href="#videoaulas"><i data-ic="video"></i>Videoaulas para passar em sala</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker"><i data-ic="layers"></i>Conteúdo do curso</span>
+        <h2>Sete módulos, do primeiro contato à culminância</h2>
+        <p data-r="modsub"></p>
+      </div>
+      <div class="modcards" id="modCards"></div>
+      <div class="cert-strip" id="certStrip"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MÓDULOS ================= -->
+<div class="view" id="v-mod" hidden>
+  <div class="wrap course">
+    <aside class="rail-wrap">
+      <div class="progress"><p><span>Seu progresso</span><b id="progTxt">0 de 7</b></p><div class="bar"><i id="progBar" style="width:0"></i></div></div>
+      <span class="rail-label">Módulos</span>
+      <nav class="rail" id="rail" aria-label="Módulos"></nav>
+      <a class="rail-cert" id="railCert" href="#certificado"><i data-ic="award"></i><span>Certificado</span><small id="railCertSt"></small></a>
+    </aside>
+    <main id="modHost">
+<!-- M1 -->
+<article class="mod" data-mod="1" data-title="Conheça o MONUEM" data-sum="Origens, características e como o modelo se aplica às escolas.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 01</div>
+    <h1>Conheça o MONUEM</h1>
+    <p class="lede">Neste módulo introdutório, você conhecerá melhor o MONUEM, entendendo suas origens, características e como ele se aplica à realidade das escolas.</p>
+  </header>
+
+  <section class="block">
+    <h2>Origens</h2>
+    <div class="prose">
+      <p>O Modelo das Nações Unidas para Universidades e para o Ensino Médio (MONUEM) promove a simulação de debates próprios da agenda da ONU entre estudantes de nível superior e médio, tanto em instituições públicas como privadas.</p>
+      <p>Criado inicialmente como um programa para estudantes universitários, o então chamado Modelo ONU (MONU) começou na Universidade de Harvard, nas décadas de 1960 e 1970. Depois passou a ser aplicado também em escolas de ensino médio, tornando-se o MONUEM, desenvolvido principalmente em escolas internacionais e privadas.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="k">Décadas de 1960–70</span><h3>Nasce o Modelo ONU</h3><p>Programa para universitários na Universidade de Harvard.</p></div>
+      <div class="card"><span class="k">Expansão</span><h3>Chega ao ensino médio</h3><p>Aplicado em escolas internacionais e privadas, vira o MONUEM.</p></div>
+      <div class="card"><span class="k">Desde 2018</span><h3>Rede pública de SP</h3><p>Disciplina eletiva semestral em escolas estaduais de regime integral.</p></div>
+    </div>
+    <div class="note imp"><strong>Importante</strong><p>Para mudar esse cenário, desde 2018 o modelo é posto em prática com alunos do ensino médio da rede pública estadual de São Paulo, como disciplina eletiva em escolas de regime integral. Ela dura um semestre e é ministrada semanalmente até a realização da simulação de encerramento.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>O que é o MONUEM?</h2>
+    <div class="prose">
+      <p>Fruto de uma iniciativa do Ministério das Relações Exteriores do Brasil (MRE), o MONUEM surge com o propósito de difundir informações sobre temas de relações internacionais entre estudantes do ensino médio de escolas públicas, incentivando-os a refletir sobre temas internacionais contemporâneos e o impacto que eles podem provocar em suas vidas e em seus projetos de formação profissional e pessoal.</p>
+    </div>
+    <div class="video" data-yt="LdK2g0Sb02I" data-t="O que é o MONUEM?" data-d="Aprofunde seus conhecimentos sobre o MONUEM."></div>
+    <div class="prose">
+      <p>Como disciplina escolar, o MONUEM desenvolve as aprendizagens e habilidades necessárias para participar de uma simulação conforme o Modelo das Nações Unidas: compreender a estrutura dessa organização internacional, os temas por ela tratados e as formas de debate.</p>
+      <p>Os estudantes aprendem desde conceitos importantes para entender o sistema internacional até as competências para participar de simulações de encerramento semelhantes às reais negociações internacionais, como a oratória e a capacidade de escuta e negociação.</p>
+      <p>O MONUEM é uma metodologia para o aprendizado de temas internacionais. No final do semestre, espera-se que os alunos estejam confortáveis para realizar a simulação de encerramento, mais longa e normalmente mais complexa, que exige o domínio dessa metodologia.</p>
+    </div>
+    <div class="note imp"><strong>Importante</strong><p>A simulação de encerramento, também conhecida como culminância, é o momento mais importante da disciplina. O tema escolhido e trabalhado ao longo do semestre é debatido entre os alunos com o objetivo de pensar em uma forma de contribuir para a resolução do problema representado. Ela é também a avaliação de encerramento da disciplina.</p></div>
+    <div class="prose">
+      <p>Assim como na diplomacia internacional, em que se busca cooperação e prevenção de conflitos por meio de negociações, com a prática do MONUEM os estudantes são encorajados a buscar soluções cooperativas e negociadas. Espera-se que se habilitem para negociar nas condições da vida real, num mundo em constante mudança que exige múltiplas competências, entre elas negociação, trabalho em equipe e pensamento crítico, em consonância com a Base Nacional Comum Curricular (BNCC).</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>O que são ODS e qual a relação deles com o MONUEM?</h2>
+    <div class="prose"><p>Criados pela ONU, os Objetivos de Desenvolvimento Sustentável são um importante elemento de apoio à construção de políticas públicas em todo o mundo. Por isso se relacionam diretamente com o MONUEM. Ao todo são 17 objetivos:</p></div>
+    <div class="ods" id="odsGrid"></div>
+    <div class="video" data-yt="5op9eGOVT8g" data-t="Os Objetivos de Desenvolvimento Sustentável" data-d="Conheça os 17 objetivos em detalhes."></div>
+    <h3>A aplicação dos ODS no MONUEM</h3>
+    <div class="prose"><p>Os ODS são estudados como metas globais e envolvem todos os países. Esses objetivos devem ser implementados de modo a apresentar o mundo de forma conectada e interdependente. Cada dupla ou delegação deve avaliar e discutir qualquer tema ligado aos ODS sob a perspectiva do país que representa.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>MONUEM na prática</h2>
+    <div class="prose"><p>Conhecer as experiências de quem já aplicou o MONUEM em sala de aula ajuda a entender como desenvolver a disciplina dentro da sua realidade.</p></div>
+    <div class="video" data-yt="vgnd-IRCWEY" data-t="MONUEM na prática" data-d="Entrevista com um professor que já aplicou a disciplina MONUEM."></div>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 1
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-1">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="2">
+      <p>Onde começou o Modelo ONU, que deu origem ao MONUEM?</p>
+      <ul><li>Na sede da ONU, em Nova York</li><li>Na Universidade de Harvard</li><li>No Ministério das Relações Exteriores do Brasil</li></ul>
+      <small>O então chamado Modelo ONU (MONU) começou na Universidade de Harvard, nas décadas de 1960 e 1970, para estudantes universitários.</small>
+    </div>
+    <div class="q" data-ok="1">
+      <p>Desde quando o MONUEM é aplicado na rede pública estadual de São Paulo?</p>
+      <ul><li>Desde 2018</li><li>Desde 1945</li><li>Desde 2010</li></ul>
+      <small>Desde 2018, como disciplina eletiva semestral em escolas estaduais de regime integral.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>O que é a simulação de encerramento, também chamada de culminância?</p>
+      <ul><li>Uma prova escrita sobre a história da ONU</li><li>Uma visita da turma a um órgão internacional</li><li>O momento mais importante da disciplina, em que o tema do semestre é debatido, e também a avaliação final</li></ul>
+      <small>Na culminância, os alunos debatem o tema trabalhado no semestre para pensar soluções. Ela também é a avaliação de encerramento.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Quantos são os Objetivos de Desenvolvimento Sustentável (ODS) criados pela ONU?</p>
+      <ul><li>10</li><li>17</li><li>193</li></ul>
+      <small>São 17 ODS, metas globais que envolvem todos os países. 193 é o número de Estados-membros da ONU.</small>
+    </div>
+  </section>
+</article>
+
+<!-- M2 -->
+<article class="mod" data-mod="2" data-title="Metodologia e planejamento" data-sum="Metodologias ativas, BNCC e a estrutura geral da disciplina.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 02</div>
+    <h1>Metodologia e planejamento</h1>
+    <p class="lede">Neste módulo, você entenderá a metodologia e o planejamento do MONUEM, aprendendo mais sobre as metodologias ativas de aprendizagem e conhecendo a estrutura geral da disciplina. Você também aprenderá como funciona a avaliação formativa, que acompanha o processo de aprendizagem dos alunos.</p>
+  </header>
+  <section class="block">
+    <h2>MONUEM como metodologia ativa de ensino e aprendizagem</h2>
+    <div class="prose"><p>O processo de ensino e aprendizagem compreende múltiplas possibilidades e uma variedade de estratégias, mecanismos e metodologias que contribuem para o desenvolvimento de conhecimentos, competências, habilidades, atitudes e valores previstos na BNCC.</p></div>
+    <div class="note imp"><strong>Importante</strong><p>Segundo a BNCC, a educação deve ser orientada por princípios éticos, políticos e estéticos, com o objetivo de contribuir para a construção de uma sociedade justa, democrática e inclusiva.</p></div>
+    <div class="prose">
+      <p>A disciplina MONUEM incentiva que os alunos busquem soluções cooperativas e negociadas para contextos diplomáticos. Assim, eles também se habilitam para negociar e lidar com conflitos de suas próprias vidas, trabalhando competências como negociação, trabalho em equipe e pensamento crítico.</p>
+      <p>A disciplina contempla as dez competências gerais da educação básica previstas na BNCC. Algumas delas:</p>
+    </div>
+    <div class="grid">
+      <div class="card quote"><span class="k">Competência geral 1</span><p>Valorizar e utilizar os conhecimentos historicamente construídos sobre o mundo físico, social, cultural e digital para entender e explicar a realidade, continuar aprendendo e colaborar para a construção de uma sociedade justa, democrática e inclusiva.</p><cite>BNCC, 2018</cite></div>
+      <div class="card quote"><span class="k">Competência geral 7</span><p>Argumentar com base em fatos, dados e informações confiáveis, para formular, negociar e defender ideias, pontos de vista e decisões comuns que respeitem e promovam os direitos humanos, a consciência socioambiental e o consumo responsável em âmbito local, regional e global, com posicionamento ético em relação ao cuidado de si mesmo, dos outros e do planeta.</p><cite>BNCC, 2018</cite></div>
+      <div class="card quote"><span class="k">Competência geral 9</span><p>Exercitar a empatia, o diálogo, a resolução de conflitos e a cooperação, fazendo-se respeitar e promovendo o respeito ao outro e aos direitos humanos, com acolhimento e valorização da diversidade de indivíduos e de grupos sociais, seus saberes, identidades, culturas e potencialidades, sem preconceitos de qualquer natureza.</p><cite>BNCC, 2018</cite></div>
+    </div>
+    <div class="prose"><p>A disciplina também se apoia nas seis competências específicas de Ciências Humanas e Sociais Aplicadas. Algumas estão em consonância direta com as habilidades desenvolvidas no MONUEM:</p></div>
+    <div class="grid">
+      <div class="card quote"><span class="k">Competência específica 1</span><p>Analisar processos políticos, econômicos, sociais, ambientais e culturais nos âmbitos local, regional, nacional e mundial em diferentes tempos, a partir da pluralidade de procedimentos epistemológicos, científicos e tecnológicos, de modo a compreender e posicionar-se criticamente em relação a eles, considerando diferentes pontos de vista e tomando decisões baseadas em argumentos e fontes de natureza científica.</p><cite>BNCC, 2018</cite></div>
+      <div class="card quote"><span class="k">Competência específica 5</span><p>Identificar e combater as diversas formas de injustiça, preconceito e violência, adotando princípios éticos, democráticos, inclusivos e solidários, e respeitando os Direitos Humanos.</p><cite>BNCC, 2018</cite></div>
+      <div class="card quote"><span class="k">Competência específica 6</span><p>Participar do debate público de forma crítica, respeitando diferentes posições e fazendo escolhas alinhadas ao exercício da cidadania e ao seu projeto de vida, com liberdade, autonomia, consciência crítica e responsabilidade.</p><cite>BNCC, 2018</cite></div>
+    </div>
+    <div class="note imp"><strong>Importante</strong><p>É relevante conhecer a realidade da sala de aula e, sempre que preciso, fazer adaptações dessas competências, aproveitando para trabalhar temas transversais como História, Geografia e Língua Portuguesa, enquanto o aluno desenvolve conhecimento e senso crítico sobre a própria realidade.</p></div>
+    <div class="prose">
+      <p>O MONUEM utiliza as metodologias ativas de ensino e aprendizagem, que compreendem o aluno como parte ativa do processo educacional, com elementos práticos que o ajudam a construir conhecimento de maneira mais personalizada, interligada e flexível. Essas metodologias se caracterizam por:</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Ação</span><span class="chip">Autonomia</span><span class="chip">Estudo</span><span class="chip">Problematização</span><span class="chip">Reflexão</span><span class="chip">Trabalho em grupo</span><span class="chip">Pesquisa</span><span class="chip">Diálogo</span>
+    </div>
+    <div class="note tip"><strong>Dica</strong><p>Nas metodologias ativas, o docente não atua mais apenas como transmissor do conhecimento. Ele atua como mentor e orientador, alguém que constrói o conhecimento em conjunto com os alunos.</p></div>
+    <div class="prose"><p>Existem diversas metodologias ativas (por exemplo, sala de aula invertida e aprendizagem baseada em projetos) e estratégias de ensino (brainstorm, estudo de caso, quizzes, seminários) que podem dinamizar o processo de ensino e aprendizagem.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>Metodologias ativas de aprendizagem</h2>
+    <div class="prose">
+      <p>Uma metodologia ativa que dialoga muito bem com o MONUEM é a <b>aprendizagem baseada em problemas</b>, ou problem-based learning (PBL). Com ela, é possível propor simulações das mais simples às mais complexas, incentivando a participação ativa dos estudantes na reflexão e resolução de problemas de nível global.</p>
+      <p>Para aplicar essa e outras metodologias de maneira efetiva, procure mais informações em fontes confiáveis, como vídeos, artigos acadêmicos e livros.</p>
+    </div>
+    <div class="note more"><strong>Saiba mais</strong>
+      <p>José Moran é pesquisador de mudanças na educação e referência em metodologias ativas. Procure os artigos dele:</p>
+      <ul><li>“Mudando a educação com metodologias ativas”</li><li>“Metodologias ativas em sala de aula”</li></ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Estrutura geral do MONUEM</h2>
+    <div class="prose"><p>A aplicação do MONUEM em sala de aula segue alguns critérios específicos, como duração das aulas, objetivos gerais, estrutura do plano de ensino e definição dos tipos de simulação. Os detalhes de cada unidade estão no próximo módulo.</p></div>
+    <div class="video" data-yt="NXKf2ILTk5A" data-t="Estrutura geral do MONUEM" data-d="Duração das aulas, objetivos, plano de ensino e tipos de simulação."></div>
+    <a class="btn btn-line" style="align-self:flex-start" href="assets/ebook-monuem.pdf" target="_blank" rel="noopener">Abrir e-book com os planos de aula (PDF)</a>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 2
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-2">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="1">
+      <p>Nas metodologias ativas, qual é o papel do professor?</p>
+      <ul><li>Mentor e orientador, que constrói o conhecimento com os alunos</li><li>Único transmissor do conteúdo</li><li>Apenas aplicador da avaliação final</li></ul>
+      <small>Nas metodologias ativas, o docente deixa de ser só transmissor e passa a orientar, construindo o conhecimento junto com a turma.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Qual metodologia ativa dialoga especialmente bem com o MONUEM?</p>
+      <ul><li>Memorização por repetição</li><li>Aprendizagem baseada em problemas (PBL)</li><li>Aula expositiva sem participação dos alunos</li></ul>
+      <small>Com a aprendizagem baseada em problemas é possível propor simulações das mais simples às mais complexas, com os alunos resolvendo problemas globais.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>Quantas competências gerais da educação básica, previstas na BNCC, a disciplina contempla?</p>
+      <ul><li>Três</li><li>Seis</li><li>Dez</li></ul>
+      <small>A disciplina contempla as dez competências gerais. Seis é o número de competências específicas de Ciências Humanas e Sociais Aplicadas.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Qual destas NÃO é uma característica das metodologias ativas?</p>
+      <ul><li>Autonomia</li><li>Escuta passiva, sem participação do aluno</li><li>Trabalho em grupo</li></ul>
+      <small>As metodologias ativas colocam o aluno como parte ativa: ação, autonomia, problematização, reflexão, pesquisa, diálogo e trabalho em grupo.</small>
+    </div>
+  </section>
+</article>
+
+<!-- M3 -->
+<article class="mod" data-mod="3" data-title="Estrutura das aulas" data-sum="As três unidades, temas, comitês de trabalho e delegações.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 03</div>
+    <h1>Estrutura das aulas</h1>
+    <p class="lede">A aplicação do MONUEM foi estruturada em três unidades ao longo do semestre. Este conteúdo também está no e-book, para consulta sempre que necessário.</p>
+  </header>
+  <div class="note imp"><strong>Lembre-se</strong><p>Todas as sugestões de temas e atividades apresentadas neste curso devem ser adaptadas à realidade da sua turma.</p></div>
+
+  <section class="block">
+    <h2>Unidade I · Conceitos gerais</h2>
+    <div class="prose"><p>Além de oferecer uma base teórica, a proposta desta unidade é ajudar na organização de conteúdos e atividades de modo a engajar os estudantes desde o início da disciplina.</p></div>
+    <div class="unit">
+      <div class="unit-top"><h3>Unidade I · Conceitos gerais</h3><span>4 aulas</span></div>
+      <div class="unit-body">
+        <div><h4>Objetivos</h4><p>Identificar e compreender os temas relacionados aos estudos das Relações Internacionais, Instituições Internacionais, Organizações Internacionais e Objetivos do Desenvolvimento Sustentável. Compreender cooperação e conflito e a importância da diplomacia.</p></div>
+        <div><h4>Consulte neste curso</h4>
+          <div class="ref"><b>Conheça o MONUEM</b><span>Elementos para compreender e explicar o modelo e desenvolver o plano de aula e o cronograma.</span></div>
+          <div class="ref"><b>Estrutura das aulas</b><span>Sugestão de planos de aula e cronograma do semestre.</span></div>
+          <div class="ref"><b>Compreendendo a ONU</b><span>Conteúdos que ampliam o repertório dos estudantes para um bom nível de argumentação.</span></div>
+        </div>
+        <div class="unit-tip"><b>Dicas:</b> explore os vídeos da série Roda Diplomática, que ficarão disponíveis em uma plataforma da FUNAG, para assistir, exibir em sala ou recomendar aos alunos. Sugestão de aplicação: aulas expositivas dialogadas, quizzes, jogos, debates e simulações lúdicas.</div>
+      </div>
+    </div>
+    <div class="video" data-yt="gSIC9Qamhk8" data-t="Aplicando a Unidade I" data-d="Como aplicar a Unidade I em sala de aula."></div>
+  </section>
+
+  <section class="block">
+    <h2>Unidade II · Técnicas de simulação</h2>
+    <div class="prose">
+      <p>A Unidade II tem como foco o desenvolvimento da oratória e da argumentação, além da construção das regras que compõem a simulação. O professor facilita o processo de ensino-aprendizagem, adaptando os conteúdos à realidade da turma e da escola.</p>
+      <p>É nesta unidade que o aluno passa a adquirir habilidades para usar na simulação os conteúdos apresentados na unidade anterior.</p>
+    </div>
+    <div class="unit">
+      <div class="unit-top"><h3>Unidade II · Técnicas de simulação</h3><span>5 aulas</span></div>
+      <div class="unit-body">
+        <div><h4>Objetivos</h4><p>Desenvolver a argumentação, o raciocínio lógico, a oratória e a capacidade de debate visando ao consenso. Compreender a importância da oratória e dos conceitos básicos para o bom andamento dos debates. Definir características dos países escolhidos que precisam ser pesquisadas e relacioná-las aos temas das simulações. Aplicar as regras de procedimento, como questões, moções e tipos de debate. Elaborar os documentos das simulações (intermediárias e de encerramento).</p></div>
+        <div><h4>Consulte neste curso</h4>
+          <div class="ref"><b>Estrutura das aulas</b><span>Escolha de temas e comitês, definição de delegações, atribuição de participantes, materiais e recursos.</span></div>
+          <div class="ref"><b>Relações internacionais</b><span>Conceitos e cenários básicos para lidar com o ambiente das simulações.</span></div>
+          <div class="ref"><b>Preparação para simulação ONU</b><span>Orientações para criar um ambiente favorável às minissimulações feitas durante as aulas.</span></div>
+        </div>
+        <div class="unit-tip"><b>Dicas:</b> sugestão de aplicação: aulas expositivas dialogadas e debates.</div>
+      </div>
+    </div>
+    <div class="video" data-yt="1yNs64QlZgs" data-t="Aplicando a Unidade II" data-d="Saiba mais sobre a aplicação da Unidade II."></div>
+  </section>
+
+  <section class="block">
+    <h2>Unidade III · Temas contemporâneos</h2>
+    <div class="prose">
+      <p>Esta é a unidade em que é aplicada a simulação de encerramento (culminância). É o momento de aprofundar o tema escolhido, preparando os alunos para debater, argumentar e elaborar propostas com mais fundamento e segurança.</p>
+      <p>A Unidade III cria familiaridade e repertório com os temas da simulação final, com simulações intermediárias e a elaboração do Documento de Posição Oficial.</p>
+    </div>
+    <div class="unit">
+      <div class="unit-top"><h3>Unidade III · Temas contemporâneos</h3><span>5 aulas</span></div>
+      <div class="unit-body">
+        <div><h4>Objetivos</h4><p>Consolidar a escolha da temática da simulação de encerramento. Ampliar o repertório sobre os países escolhidos, enquadrando-os na temática. Compreender os países a partir de sua relevância global e para o tema. Estudar a temática e soluções para a discussão proposta. Pesquisar e elaborar a posição dos países escolhidos. Elaborar o Documento de Posição Oficial. Aplicar todos os conteúdos nas simulações intermediárias e de encerramento.</p></div>
+        <div><h4>Consulte neste curso</h4>
+          <div class="ref"><b>Preparação para simulação ONU</b><span>Conteúdos e práticas para organizar as simulações intermediárias, cada vez mais frequentes e formais conforme se aproxima o encerramento.</span></div>
+          <div class="ref"><b>Simulações ONU</b><span>Conteúdo para ajudar o professor a preparar um bom evento final.</span></div>
+        </div>
+        <div class="unit-tip"><b>Dicas:</b> sugestão de aplicação: simulações intermediárias e aulas expositivas dialogadas.</div>
+      </div>
+    </div>
+    <div class="video" data-yt="Dx4g86tdySw" data-t="Aplicando a Unidade III" data-d="Detalhes da Unidade III e da culminância."></div>
+  </section>
+
+  <section class="block">
+    <h2>Temas, comitês de trabalho e simulações</h2>
+    <div class="prose"><p>As simulações do MONUEM partem de temas específicos, que representam um conceito, uma problemática, um fenômeno ou um acontecimento internacional, histórico ou contemporâneo. Alguns exemplos:</p></div>
+    <div class="chips">
+      <span class="chip">Segurança alimentar</span><span class="chip">Desenvolvimento sustentável</span><span class="chip">Mudanças climáticas</span><span class="chip">Trabalho escravo</span><span class="chip">Refugiados no mundo</span><span class="chip">Segurança cibernética</span><span class="chip">Guerras e conflitos</span><span class="chip">Proliferação nuclear</span><span class="chip">Ameaças à paz mundial</span>
+    </div>
+    <div class="note imp"><strong>Importante</strong><p>Os comitês de trabalho são os locais onde o tema é discutido no âmbito das Nações Unidas e de suas agências. Eles são determinados a partir da definição da temática da culminância.</p></div>
+    <div class="grid">
+      <div class="card"><span class="k">AIEA</span><h4>Agência Internacional de Energia Atômica</h4><p>Armas, segurança e energia nuclear.</p></div>
+      <div class="card"><span class="k">OMC</span><h4>Organização Mundial do Comércio</h4><p>Regras e normas comerciais internacionais.</p></div>
+      <div class="card"><span class="k">OMS</span><h4>Organização Mundial da Saúde</h4><p>Saúde global e controle de pandemias.</p></div>
+      <div class="card"><span class="k">CSONU</span><h4>Conselho de Segurança das Nações Unidas</h4><p>Conflitos regionais e ameaças à paz.</p></div>
+      <div class="card"><span class="k">FAO</span><h4>Organização das Nações Unidas para Alimentação e Agricultura</h4><p>Segurança alimentar e combate à fome.</p></div>
+    </div>
+    <div class="video" data-yt="ozxRym5kB0s" data-t="Temas e comitês de trabalho" data-d="Estratégias para escolher temas e comitês."></div>
+  </section>
+
+  <section class="block">
+    <h2>Delegações e atribuições dos participantes</h2>
+    <div class="prose"><p>Os estudantes são organizados em delegações após a escolha do tema da simulação de encerramento. As delegações são representantes oficiais de cada país e podem ter um aluno, uma dupla ou, no máximo, um trio.</p></div>
+    <div class="video" data-yt="VCQb89tLBpw" data-t="Como funcionam as delegações" data-d="Organização das delegações no MONUEM."></div>
+    <div class="note imp"><strong>Importante</strong><p>Os posicionamentos de cada país variam conforme o tema: um aliado em uma questão pode se tornar um rival em outra. Por isso, considerar o contexto da discussão é fundamental na escolha dos países.</p></div>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 3
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-3">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="3">
+      <p>Em qual unidade acontece a simulação de encerramento (culminância)?</p>
+      <ul><li>Unidade I · Conceitos gerais</li><li>Unidade II · Técnicas de simulação</li><li>Unidade III · Temas contemporâneos</li></ul>
+      <small>A Unidade III aprofunda o tema escolhido, traz simulações intermediárias e o Documento de Posição Oficial, e termina na culminância.</small>
+    </div>
+    <div class="q" data-ok="1">
+      <p>Qual é o foco da Unidade II?</p>
+      <ul><li>Oratória, argumentação e as regras da simulação</li><li>Escolher a escola onde a disciplina será aplicada</li><li>Apenas a história da criação da ONU</li></ul>
+      <small>Na Unidade II o aluno desenvolve oratória e argumentação e aprende questões, moções e tipos de debate.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Quantos alunos pode ter, no máximo, uma delegação?</p>
+      <ul><li>Cinco</li><li>Três (um trio)</li><li>A turma inteira</li></ul>
+      <small>As delegações representam cada país e podem ter um aluno, uma dupla ou, no máximo, um trio.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>A turma vai debater segurança alimentar e combate à fome. Qual comitê faz mais sentido?</p>
+      <ul><li>AIEA</li><li>OMC</li><li>FAO</li></ul>
+      <small>A FAO é a Organização das Nações Unidas para Alimentação e Agricultura. A AIEA trata de energia nuclear e a OMC, de comércio.</small>
+    </div>
+  </section>
+</article>
+
+<!-- M4 -->
+<article class="mod" data-mod="4" data-title="Compreendendo a ONU" data-sum="Atores internacionais, os seis órgãos, AGNU, guerra e direitos humanos.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 04</div>
+    <h1>Compreendendo a ONU</h1>
+    <p class="lede">Neste módulo, você saberá mais sobre a Organização das Nações Unidas: como ela se estrutura, seu propósito, seus princípios e seus fundadores. Conhecerá também os seis órgãos da ONU e um panorama sobre guerras e direitos humanos.</p>
+  </header>
+
+  <section class="block">
+    <h2>Agências e atores internacionais</h2>
+    <div class="prose"><p>A ONU é a principal organização internacional, reunindo 193 países. Ela abrange ainda agências especializadas, como o Fundo Monetário Internacional (FMI), a Organização Internacional do Trabalho (OIT), a Organização Mundial da Saúde (OMS) e a Agência Internacional de Energia Atômica (AIEA).</p>
+    <p>Os principais atores internacionais são o Estado, as organizações não governamentais, as empresas e as organizações internacionais.</p></div>
+    <div class="grid two">
+      <div class="card"><span class="k">ONGIs</span><h4>Organizações não governamentais internacionais</h4><p>Atores da sociedade civil sem fins lucrativos, muitas vezes voluntários, com membros além da fronteira de um único Estado. Não têm personalidade jurídica internacional e seguem a legislação de cada país onde estão registradas. Em geral têm secretariado internacional, sede e são financiadas por doações.</p><p><b>Em sala:</b> incentive os alunos a pesquisar ONGIs e até representá-las em debates ou na simulação final.</p></div>
+      <div class="card"><span class="k">Empresas</span><h4>Multinacionais, transnacionais e globais</h4><p>Entidades não governamentais com fins lucrativos que ganharam destaque nos últimos 30 anos com a globalização, atuando além do país-sede.</p><p><b>Em sala:</b> são incomuns no MONUEM, mas ganham relevância em temas como a regulação das redes sociais e da internet.</p></div>
+      <div class="card"><span class="k">OI / OIG</span><h4>Organizações internacionais</h4><p>Associações de Estados soberanos criadas por acordo entre, no mínimo, três Estados para atingir objetivos comuns que não podem ser resolvidos isoladamente. Órgãos permanentes, como o Secretariado e a Assembleia Geral, garantem sua estabilidade e duração.</p></div>
+    </div>
+    <div class="video" data-yt="HvdZtTUTq_Q" data-t="Atores e agências internacionais" data-d="O papel dessas entidades no cenário global."></div>
+  </section>
+
+  <section class="block">
+    <h2>A Organização das Nações Unidas</h2>
+    <div class="prose">
+      <p>Criada em 24 de outubro de 1945, logo após a Segunda Guerra Mundial, a ONU surgiu a partir da Carta das Nações Unidas, assinada por 51 países, entre eles o Brasil. Desde então, tem como foco a manutenção da paz, a promoção dos direitos humanos e o desenvolvimento sustentável.</p>
+      <p>Hoje a organização tem 193 Estados-membros e conta com países observadores, como o Vaticano e a Palestina, que participam das atividades e discussões, mas não votam. A ONU defende que diversos problemas mundiais podem ser tratados por meio da cooperação internacional.</p>
+    </div>
+    <div class="grid two">
+      <div class="card"><span class="k">Carta da ONU · Art. 1</span><h4>Propósitos</h4><ul><li>Manter a paz e a segurança internacionais.</li><li>Desenvolver relações amistosas entre as nações, com base na igualdade de direitos e na autodeterminação dos povos.</li><li>Promover a cooperação internacional em problemas econômicos, sociais, culturais e humanitários e o respeito aos direitos humanos.</li><li>Ser um centro para harmonizar a ação das nações.</li></ul></div>
+      <div class="card"><span class="k">Carta da ONU · Art. 2</span><h4>Princípios</h4><ul><li>Igualdade soberana de todos os membros.</li><li>Cumprimento de boa-fé das obrigações assumidas.</li><li>Solução de controvérsias por meios pacíficos.</li><li>Abstenção da ameaça ou do uso da força.</li><li>Assistência à ONU em ações conforme a Carta.</li><li>Não intervenção em assuntos de jurisdição interna dos Estados.</li></ul></div>
+    </div>
+    <div class="note imp"><strong>Importante</strong><p>Acordos históricos podem servir de tema para simulações intermediárias ou de encerramento, como os antecedentes da ONU: a Conferência Internacional da Paz e o Tratado de Versalhes.</p></div>
+    <h3>Estrutura das Nações Unidas</h3>
+    <div class="prose">
+      <p>A ONU é o ponto principal para a negociação de normas internacionais, com funções sociais, econômicas e de segurança. Seu documento constitutivo é a Carta das Nações Unidas, que estabelece obrigações e direitos dos Estados-membros e a estrutura da organização. Agências e programas específicos também a compõem, cada um com orçamento e mandato próprios.</p>
+      <p>Os Estados-membros mantêm representações diplomáticas, as delegações, junto à ONU e a algumas agências. A sede fica em Nova York, com representações em Genebra, Nairóbi e Viena.</p>
+    </div>
+    <div class="note more"><strong>Saiba mais</strong><ul>
+      <li><a href="https://brasil.un.org/pt-br/about/about-the-un" target="_blank" rel="noopener">O que é a ONU e como se estrutura (ONU Brasil)</a></li>
+      <li><a href="https://brasil.un.org/pt-br/about/un-entities-in-country" target="_blank" rel="noopener">Entidades das Nações Unidas no Brasil</a></li>
+      <li><a href="https://brasil.un.org/pt-br/sdgs" target="_blank" rel="noopener">Os Objetivos de Desenvolvimento Sustentável no Brasil</a></li>
+    </ul></div>
+  </section>
+
+  <section class="block">
+    <h2>Os seis órgãos da ONU</h2>
+    <div class="grid">
+      <div class="card"><span class="k">01</span><h4>Assembleia Geral</h4></div>
+      <div class="card"><span class="k">02</span><h4>Conselho de Segurança</h4></div>
+      <div class="card"><span class="k">03</span><h4>Conselho Econômico e Social</h4></div>
+      <div class="card"><span class="k">04</span><h4>Secretariado</h4></div>
+      <div class="card"><span class="k">05</span><h4>Corte Internacional de Justiça</h4></div>
+      <div class="card"><span class="k">06</span><h4>Conselho de Tutela</h4></div>
+    </div>
+    <div class="prose"><p>Esses órgãos costumam estar presentes nas simulações do MONUEM e podem ser sugeridos como comitês para as simulações intermediárias ou de encerramento. Incentive os alunos a acessar os sites oficiais da ONU e dos órgãos.</p></div>
+    <div class="video" data-yt="inOcjdbTsIc" data-t="Os órgãos da ONU" data-d="Como funcionam os órgãos principais."></div>
+
+    <div class="agnu">
+      <h3>Assembleia Geral da ONU (AGNU)</h3>
+      <div class="agnu-body">
+        <div>
+          <h4>O que é</h4>
+          <p>Segue o princípio da igualdade soberana entre os Estados: cada país tem direito a um voto.</p>
+          <p>Reúne-se uma vez por ano em sessão ordinária na sede da ONU e funciona também como corpo legislativo da organização, aprovando resoluções e tratados multilaterais.</p>
+          <p>Pode ser convocada em sessão especial de emergência a pedido do Conselho de Segurança, por decisão da maioria dos membros ou de um só membro com anuência da maioria.</p>
+          <p>É formada por seis comissões principais e uma comissão política especial:</p>
+          <ul>
+            <li>Primeira Comissão: política, segurança e regulamentação de armamentos</li>
+            <li>Comissão Política Especial: questões políticas diversas</li>
+            <li>Segunda Comissão: temas econômicos e financeiros</li>
+            <li>Terceira Comissão: temas sociais, humanitários e culturais</li>
+            <li>Quarta Comissão: territórios não autônomos</li>
+            <li>Quinta Comissão: temas administrativos e orçamentários</li>
+            <li>Sexta Comissão: temas jurídicos</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Funções</h4>
+          <ul>
+            <li>Examinar e recomendar princípios de cooperação para a paz e a segurança, inclusive desarmamento e regulamentação de armamentos.</li>
+            <li>Discutir quaisquer questões que afetem a paz e a segurança.</li>
+            <li>Discutir e recomendar questões dentro das atribuições da Carta (exceto quando em discussão no Conselho de Segurança).</li>
+            <li>Iniciar estudos e recomendações para promover a cooperação política, o Direito Internacional, os direitos humanos e a colaboração econômica, social, educacional, cultural e em saúde.</li>
+            <li>Receber e apreciar relatórios do Conselho de Segurança e dos demais órgãos.</li>
+            <li>Formular recomendações para a resolução pacífica de toda situação.</li>
+            <li>Eleger os dez membros não permanentes do Conselho de Segurança, os 54 membros do ECOSOC e os membros do Conselho de Tutela.</li>
+            <li>Participar, com o Conselho de Segurança, da eleição de juízes da Corte Internacional de Justiça e nomear o Secretário-Geral por recomendação do Conselho.</li>
+            <li>Examinar e aprovar o orçamento da ONU, determinar as contribuições de cada membro e apreciar os orçamentos das agências especializadas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="note more"><strong>Saiba mais</strong><p><a href="assets/sistema-onu.pdf" target="_blank" rel="noopener">Infográfico do sistema das Nações Unidas (PDF, em inglês)</a>, com a composição da organização e de seus principais órgãos.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>A guerra e os direitos humanos</h2>
+    <div class="prose">
+      <p>As relações internacionais se organizam em torno da cooperação ou do conflito, e a guerra é a principal expressão do conflito. Por isso, é um tema tão importante para as simulações. Atualmente, a guerra é regulada pelas Convenções de Genebra, um conjunto de tratados assinados em 1949.</p>
+      <p>Nas simulações, assim como no mundo real, parte-se da premissa de que a paz e a segurança são essenciais. Desde a Segunda Guerra Mundial, conflitos de maior ou menor intensidade continuam acontecendo, por isso é importante entender por que as guerras existem e o que motiva o envolvimento de certos Estados.</p>
+    </div>
+    <div class="note imp"><strong>Importante</strong><p>A guerra pode ser tema de simulações intermediárias ou de encerramento. Traga questões como: existe guerra justa? Quais os limites da guerra? O mundo vai voltar a viver uma guerra nuclear? Seria possível viver em um mundo sem guerras? Você também pode sugerir que alguns alunos assumam a posição de pacifistas.</p></div>
+    <h3>O que é a guerra?</h3>
+    <div class="prose"><p>O conceito de guerra é discutido desde a Antiguidade, e a violência está sempre presente como seu meio específico. Para explicá-la, recorre-se a características de indivíduos e líderes e à estrutura interna dos Estados, em especial aos regimes políticos. No Ocidente, entende-se que as democracias são avessas à guerra. Para muitos analistas, neste século a guerra serve à tentativa de preservar o equilíbrio internacional do pós-Segunda Guerra e também como resposta a grupos terroristas.</p></div>
+    <div class="note more"><strong>Saiba mais</strong><p>Em meio aos conflitos, a ONU busca a negociação diplomática. Em 1989, o Grupo de Assistência de Transição das Nações Unidas (UNTAG) contribuiu para o cessar-fogo na Namíbia e para as primeiras eleições livres do país, garantindo uma transição pacífica e democrática.</p></div>
+    <h3>Direitos humanos</h3>
+    <div class="prose">
+      <p>A Constituição brasileira de 1988 se apoia nos direitos humanos, considerados universais, indivisíveis e interdependentes. A ideia contemporânea de direitos humanos surge após a Segunda Guerra Mundial, com sua inclusão na Carta da ONU como obrigação da organização e dos Estados-membros.</p>
+      <p>O documento mais importante sobre o tema é a <b>Declaração Universal dos Direitos Humanos</b>, aprovada pela Assembleia Geral em 1948.</p>
+    </div>
+    <div class="note more"><strong>Saiba mais</strong><p>Na redação da Carta da ONU, um grupo de mulheres latino-americanas garantiu a referência às mulheres no preâmbulo. Entre elas estava a brasileira <b>Bertha Lutz</b>, que chefiou a delegação brasileira na Conferência de São Francisco e foi uma das quatro mulheres a assinar o documento.</p></div>
+    <div class="prose"><p>A cooperação em direitos humanos forma um <b>Regime Internacional</b>: princípios, normas e procedimentos em torno dos quais os atores convergem. A principal instituição é o Alto Comissariado da ONU para Direitos Humanos, parte do Secretariado. Também compõem esse regime:</p></div>
+    <div class="chips"><span class="chip">Tratados internacionais de direitos humanos</span><span class="chip">Cortes regionais de direitos humanos</span><span class="chip">Tribunais penais internacionais ad hoc</span><span class="chip">Tribunal Penal Internacional (TPI)</span></div>
+    <div class="note imp"><strong>Importante</strong><p>Sugira simulações em comitês como o Escritório do Alto Comissariado (ACNUDH) ou o TPI. Igualdade de gênero, direitos das minorias e refugiados são pautas centrais. Outro exemplo: um debate sobre armas químicas na Organização para a Proibição de Armas Químicas (OPAQ), que já foi presidida por um diplomata brasileiro.</p></div>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 4
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-4">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="2">
+      <p>Quando a ONU foi criada?</p>
+      <ul><li>Em 1919, com o Tratado de Versalhes</li><li>Em 24 de outubro de 1945, logo após a Segunda Guerra Mundial</li><li>Em 1948, com a Declaração Universal dos Direitos Humanos</li></ul>
+      <small>A ONU surgiu da Carta das Nações Unidas, assinada por 51 países, entre eles o Brasil, em 1945.</small>
+    </div>
+    <div class="q" data-ok="1">
+      <p>Quantos Estados-membros a ONU tem hoje?</p>
+      <ul><li>193</li><li>51</li><li>17</li></ul>
+      <small>São 193 Estados-membros. Países observadores, como o Vaticano e a Palestina, participam das discussões, mas não votam.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>Como funciona o voto na Assembleia Geral?</p>
+      <ul><li>Os países mais populosos têm mais votos</li><li>Só os membros permanentes votam</li><li>Cada país tem direito a um voto</li></ul>
+      <small>A Assembleia Geral segue o princípio da igualdade soberana entre os Estados: um país, um voto.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Qual é o documento mais importante sobre direitos humanos, aprovado pela Assembleia Geral em 1948?</p>
+      <ul><li>As Convenções de Genebra</li><li>A Declaração Universal dos Direitos Humanos</li><li>A Carta das Nações Unidas</li></ul>
+      <small>A Declaração Universal dos Direitos Humanos foi aprovada em 1948. As Convenções de Genebra, de 1949, regulam a guerra.</small>
+    </div>
+  </section>
+</article>
+
+<!-- M5 -->
+<article class="mod" data-mod="5" data-title="Relações internacionais" data-sum="Estado, soberania, governo, poder, anarquia e sistema internacional.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 05</div>
+    <h1>Relações internacionais</h1>
+    <p class="lede">Conceitos como composição do Estado, soberania e governo; sistemas e regimes de governo; tipos de poder; Sistema Internacional e cooperação. A base para análises críticas nas simulações de negociações internacionais.</p>
+  </header>
+
+  <section class="block">
+    <h2>Composição do Estado</h2>
+    <div class="prose"><p>O Estado é o principal ator das Relações Internacionais: concentra o poder oficial e representa os interesses nacionais no cenário global. Ele é formado por quatro elementos fundamentais: <b>território, população, governo e soberania</b>. Entender esses elementos é o primeiro passo para entender como os países se organizam e se posicionam nas negociações.</p></div>
+    <div class="grid">
+      <div class="card"><span class="k">População</span><p>Todos os indivíduos que habitam um território.</p></div>
+      <div class="card"><span class="k">Povo</span><p>Aqueles que têm nacionalidade.</p></div>
+      <div class="card"><span class="k">Nação</span><p>Grupo com identidade cultural comum, como língua, tradições e história.</p></div>
+      <div class="card"><span class="k">Soberania</span><p>Autonomia plena do Estado sobre seu território e sua população.</p></div>
+    </div>
+    <div class="video" data-yt="M3kkwUEA-Bk" data-t="A composição do Estado" data-d="Território, população, governo e soberania."></div>
+    <div class="note more"><strong>Saiba mais</strong><ul><li>Artigo sobre o conceito de Estado em Max Weber.</li><li>United Nations Model UN Guide, publicado pela ONU para escolas e organizadores de simulações.</li></ul></div>
+  </section>
+
+  <section class="block">
+    <h2>Soberania e governo</h2>
+    <div class="prose">
+      <p>A soberania é a autoridade suprema do Estado sobre seu território e população, sem interferência de outros Estados. Internamente, o Estado cria, aplica e julga suas próprias leis. Nas relações exteriores, encontra limites: nenhum Estado pode controlar outro soberano. Por isso recorre à diplomacia, à cooperação multilateral, às instituições internacionais e, em último caso, à guerra.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="k">Indivisibilidade</span><p>A soberania não pode ser dividida ou compartilhada; é única e centralizada.</p></div>
+      <div class="card"><span class="k">Permanência</span><p>Não tem prazo de duração: existe enquanto existir o Estado autônomo.</p></div>
+      <div class="card"><span class="k">Exclusividade</span><p>Monopólio do poder e do uso da força dentro dos limites do Estado.</p></div>
+    </div>
+    <div class="note more"><strong>Saiba mais</strong><p>A usina de Itaipu, fruto do Tratado de Itaipu (1973) entre Brasil e Paraguai, é um exemplo de desafio vencido pela cooperação e pela diplomacia.</p></div>
+    <h3>Governo</h3>
+    <div class="prose"><p>A autoridade do Estado é exercida pelo governo, que administra o país, implementa políticas públicas, garante segurança e ordem e regula as relações sociais e econômicas. Também é o principal representante do Estado nas relações internacionais. Governo e soberania são conceitos complementares.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>Compreendendo a atuação do Estado</h2>
+    <div class="prose"><p>Política é o processo pelo qual uma sociedade organiza o poder, toma decisões e resolve conflitos em busca do bem comum. Os planos interno e externo estão interligados: decisões internas afetam a atuação internacional.</p></div>
+    <div class="grid two">
+      <div class="card"><span class="k">Política interna</span><p>Organização do poder dentro do Estado: escolha de governos, criação e aplicação de leis, gestão de recursos públicos e políticas em saúde, educação, segurança e economia.</p></div>
+      <div class="card"><span class="k">Política internacional</span><p>Relações entre os Estados: negociações, tratados, alianças, disputas e cooperação, para defender os interesses nacionais respeitando a soberania dos demais.</p></div>
+    </div>
+    <h3>Sistemas e regimes de governo</h3>
+    <div class="prose"><p>A forma como o poder é organizado dentro de um Estado define quem conduz o governo e quem representa o país em temas internacionais. Conhecer essas estruturas ajuda os delegados a representar corretamente seus países.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Elemento</th><th>Presidencialismo</th><th>Parlamentarismo</th><th>Semipresidencialismo</th></tr></thead>
+        <tbody>
+          <tr><td>Chefe de governo</td><td>Presidente</td><td>Primeiro-ministro</td><td>Primeiro-ministro</td></tr>
+          <tr><td>Chefe de Estado</td><td>Presidente</td><td>Presidente ou monarca</td><td>Presidente</td></tr>
+          <tr><td>Eleição do executivo</td><td>Voto direto</td><td>Escolhido pelo Parlamento</td><td>Misto</td></tr>
+          <tr><td>Separação dos poderes</td><td>Sim</td><td>Não</td><td>Parcial</td></tr>
+          <tr><td>Duração do mandato</td><td>Fixo</td><td>Enquanto houver apoio</td><td>Misto</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Política externa, poder e anarquia</h2>
+    <div class="prose"><p><b>Política externa</b> é o modo como um país organiza suas ações para defender seus interesses no cenário internacional, considerando sua soberania, seu poder e seus objetivos internos.</p></div>
+    <div class="note tip"><strong>Dica</strong><p>Nas simulações, os alunos devem conhecer a política externa de seus países. Consulte fontes oficiais, como os discursos na Assembleia Geral da ONU e os sites dos Ministérios das Relações Exteriores.</p></div>
+    <div class="prose"><p><b>Poder</b> é a capacidade de influenciar decisões, impor interesses ou estabelecer consensos. A influência de um país resulta do equilíbrio entre diferentes formas de poder:</p></div>
+    <div class="chips"><span class="chip">Poder militar</span><span class="chip">Poder econômico</span><span class="chip">Poder cultural</span><span class="chip">Poder político</span></div>
+    <div class="prose"><p><b>Anarquia</b>, em Relações Internacionais, não significa desordem, mas a ausência de uma autoridade central acima dos Estados. Cada país age de forma soberana e recorre a alianças, acordos ou ao uso do poder. É nela que surgem tanto os conflitos quanto as possibilidades de cooperação.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>Sistema internacional e cooperação</h2>
+    <div class="video" data-yt="wlsPLWqkseg" data-t="Sistema internacional e cooperação" data-d="Atores, estruturas de poder e a cooperação entre os países."></div>
+    <div class="grid two">
+      <div class="card"><span class="k">O que é</span><p>Regras, instituições e práticas que moldam as relações entre atores globais: Estados, empresas, ONGs, governos locais, grupos armados e até indivíduos.</p></div>
+      <div class="card"><span class="k">O papel do Estado</span><p>Continua sendo o principal agente. Cada Estado atua com base em seus interesses nacionais, por meio da política externa e da diplomacia.</p></div>
+      <div class="card"><span class="k">Transformações</span><p>O sistema já foi multipolar (antes da Primeira Guerra), bipolar (Guerra Fria) e unipolar. Cada configuração muda as relações de poder.</p></div>
+      <div class="card"><span class="k">Por que importa</span><p>Entender o sistema de cada época ajuda a interpretar alianças, conflitos e as possibilidades de ação dos Estados.</p></div>
+    </div>
+    <div class="note tip"><strong>Dica</strong><p>Realize um <b>comitê histórico</b>, em que as delegações atuam como se estivessem no passado. Um clássico é a Crise dos Mísseis de 1962, em plena Guerra Fria, envolvendo União Soviética, Estados Unidos e Cuba.</p></div>
+    <div class="prose"><p><b>Cooperação internacional</b> é a atuação conjunta entre Estados e outros atores para enfrentar desafios comuns. No MONUEM, os estudantes assumem o papel de diplomatas e devem valorizar a cooperação como caminho preferencial frente ao conflito. Ela pode envolver entes públicos ou privados, com ou sem recursos financeiros, em temas como meio ambiente, segurança, economia e direitos humanos.</p></div>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 5
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-5">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="2">
+      <p>Quais são os quatro elementos que formam o Estado?</p>
+      <ul><li>Território, moeda, exército e bandeira</li><li>Território, população, governo e soberania</li><li>População, nação, partido e constituição</li></ul>
+      <small>Território, população, governo e soberania são os elementos fundamentais do Estado.</small>
+    </div>
+    <div class="q" data-ok="1">
+      <p>Em Relações Internacionais, o que significa anarquia?</p>
+      <ul><li>A ausência de uma autoridade central acima dos Estados</li><li>Desordem e caos entre os países</li><li>Um país sem presidente</li></ul>
+      <small>Anarquia não é desordem: é a falta de um poder acima dos Estados. É nela que surgem os conflitos e também a cooperação.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>No parlamentarismo, quem é o chefe de governo?</p>
+      <ul><li>O presidente, eleito por voto direto</li><li>O presidente da Suprema Corte</li><li>O primeiro-ministro</li></ul>
+      <small>No parlamentarismo, o chefe de governo é o primeiro-ministro, escolhido pelo Parlamento. O chefe de Estado é um presidente ou monarca.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Qual é a diferença entre população e povo?</p>
+      <ul><li>São a mesma coisa</li><li>População são todos que habitam o território; povo são os que têm a nacionalidade</li><li>Povo é o grupo com a mesma língua e as mesmas tradições</li></ul>
+      <small>População inclui todos os que vivem no território. Povo são os nacionais. Grupo com identidade cultural comum é a nação.</small>
+    </div>
+  </section>
+</article>
+
+<!-- M6 -->
+<article class="mod" data-mod="6" data-title="Preparação para simulação ONU" data-sum="Regras, moções, debates, quórum, documentos, DPO e oratória.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 06</div>
+    <h1>Preparação para simulação ONU</h1>
+    <p class="lede">As principais regras do evento, os tipos de debate, o quórum para votações, os documentos utilizados e, ao final, a preparação para a simulação final, com estratégias e técnicas de negociação.</p>
+  </header>
+
+  <section class="block">
+    <h2>Estruturação das simulações</h2>
+    <div class="prose">
+      <p>As placas de identificação devem exibir o nome do país e sua bandeira, visíveis para todos. Recomenda-se escrever no verso as principais regras da simulação; se não for possível, os alunos podem ter uma folha com as regras para consulta.</p>
+      <p>A apresentação pessoal dos delegados deve combinar com o caráter formal da simulação. Converse sobre o dress code com antecedência. Se algum aluno se sentir desconfortável por não ter roupa adequada, incentive trocas ou empréstimos entre colegas. Muitas delegações optam por roupas típicas do país que representam.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Principais regras do evento</h2>
+    <div class="prose"><p>Os eventos da ONU são reuniões solenes, com protocolos para garantir organização e seriedade: placas, vestimenta, moções, votações e participação respeitosa do público.</p></div>
+    <div class="grid two">
+      <div class="card">
+        <span class="k">Questões</span><h4>Principais regras</h4>
+        <ol class="steps">
+          <li><div><b>Questão de dúvidas</b><span>Esclarecimento das regras, por escrito, com a Mesa Diretora.</span></div></li>
+          <li><div><b>Questão de ordem</b><span>Aponta possíveis equívocos da própria Mesa, que avalia e decide se a legitima.</span></div></li>
+          <li><div><b>Questão de privilégio pessoal</b><span>Pode ser levantada a qualquer momento se um delegado se sentir ofendido ou incomodado. Se envolver ofensas pessoais, exige avaliação especial.</span></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="k">Moções</span><h4>Moções</h4>
+        <ol class="steps">
+          <li><div><b>Alteração de tempo de discurso</b><span>Qualquer delegado pode propor mudar o tempo destinado às falas.</span></div></li>
+          <li><div><b>Debate não moderado</b><span>Suspende a lista de oradores para negociações e redação de documentos, sem intervenção da Mesa.</span></div></li>
+          <li><div><b>Leitura de um documento</b><span>Pede a leitura de textos relevantes, exceto propostas de resolução e emendas.</span></div></li>
+        </ol>
+      </div>
+      <div class="card"><span class="k">Placas</span><h4>Identificação de delegação</h4><p>Nome do país e bandeira, visíveis para as outras delegações e a Mesa Diretora. Facilitam a organização e o reconhecimento dos representantes.</p></div>
+      <div class="card"><span class="k">Dress code</span><h4>Vestimenta</h4><p>Formal na simulação de encerramento; opcional nas demais. Business casual: calças ou saias sociais, camisas de botão, vestidos midi e blusas discretas. Esportivo: jeans escuro e peças um pouco mais casuais. Camisetas e croppeds não são adequados.</p></div>
+      <div class="card"><span class="k">Convites</span><h4>Dois tipos</h4><p><b>Convite para comparecer:</b> para interessados, responsáveis, professores, representantes consulares e governamentais; os mais importantes compõem a Mesa de Honra na abertura. <b>Convite para o evento:</b> enviado aos delegados e demais participantes.</p></div>
+    </div>
+    <div class="prose"><p>O controle do tempo de fala garante um debate organizado e equitativo. Administrar bem esse tempo fortalece a argumentação e ajuda a construir alianças.</p></div>
+  </section>
+
+  <section class="block">
+    <h2>Decoro, repreensão e sanções</h2>
+    <div class="prose"><p>O decoro garante um ambiente de debate respeitoso e influencia diretamente as negociações. Quando há infrações, a Mesa Diretora pode aplicar sanções que vão de um aviso verbal à suspensão do direito de fala ou, em casos graves, à retirada da delegação. Questões esclarecem regras e corrigem equívocos; moções ajustam o formato da discussão.</p></div>
+    <div class="video" data-yt="Y35bWkD-TkE" data-t="Decoro, repreensão e sanções" data-d="Como as simulações devem ocorrer e as penalizações possíveis."></div>
+  </section>
+
+  <section class="block">
+    <h2>Tipos de debates</h2>
+    <div class="grid debates">
+      <div class="card"><span class="k">Lista</span><h4>Debate em lista</h4><ul><li>Garante que todas as delegações tenham direito à fala.</li><li>Usado no início da sessão e retomado após outros tipos de debate.</li></ul></div>
+      <div class="card"><span class="k">Moderado</span><h4>Debate moderado</h4><ul><li>Permite focar em tópicos específicos e aprofundar a discussão.</li><li>Usado quando é preciso direcionar estrategicamente o debate.</li></ul></div>
+      <div class="card"><span class="k">Não moderado</span><h4>Debate não moderado</h4><ul><li>Discussões livres e interação direta entre delegações.</li><li>Facilita negociações e a elaboração de documentos.</li></ul></div>
+    </div>
+    <div class="video" data-yt="rSwKCdnKCrk" data-t="Conduzindo os tipos de debate" data-d="Lista, moderado e não moderado, em sala e no evento."></div>
+  </section>
+
+  <section class="block">
+    <h2>Quórum de participantes</h2>
+    <div class="grid two">
+      <div class="card"><span class="k">Abertura da sessão</span><h4>Pelo menos 50% das delegações</h4><p>Garante representatividade e legitimidade. Em casos excepcionais, pode-se flexibilizar para um terço, com cautela.</p></div>
+      <div class="card"><span class="k">Consenso</span><h4>Nenhuma objeção</h4><p>Verificado por votação simbólica: os delegados levantam as placas e, sem objeções, a proposta é aceita.</p></div>
+      <div class="card"><span class="k">Maioria simples</span><h4>Decisões ágeis</h4><p>Para questões procedimentais e técnicas, como ajustes no tempo de debate.</p></div>
+      <div class="card"><span class="k">Maioria qualificada</span><h4>2/3 dos presentes</h4><p>Para resoluções e moções estratégicas. Exige negociação e alianças; abstenções podem influenciar o resultado.</p></div>
+    </div>
+    <div class="video" data-yt="c3_gnrO8ciE" data-t="Quórum e votações" data-d="Organização do quórum e tipos de maioria."></div>
+  </section>
+
+  <section class="block">
+    <h2>Documentos de trabalho</h2>
+    <div class="prose"><p>Os documentos de trabalho estruturam as negociações: as delegações expõem posições e constroem soluções compartilhadas. A Mesa Diretora organiza e publica esses documentos. Expressões comuns em debates diplomáticos:</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Expressão</th><th>Uso</th></tr></thead>
+        <tbody id="expr"></tbody>
+      </table>
+    </div>
+    <div class="video" data-yt="qAv-lS2CsQg" data-t="Documentos de trabalho" data-d="Como as delegações usam os documentos para negociar e construir soluções."></div>
+  </section>
+
+  <section class="block">
+    <h2>Documento de Posição Oficial (DPO)</h2>
+    <div class="prose"><p>O DPO apresenta, de forma estruturada, a visão de cada delegação sobre os temas em debate. É elaborado antes do evento, a partir da análise do posicionamento do país e de sua política externa. Também tem papel pedagógico: desenvolve pensamento crítico, oratória e negociação, com apoio do professor na pesquisa e redação.</p></div>
+    <div class="dpo">
+      <div class="sheet" role="img" aria-label="Modelo visual do DPO">
+        <span class="margin" style="top:2%;left:3%">2cm</span><span class="margin" style="top:2%;right:3%">2cm</span>
+        <span class="margin" style="bottom:2%;left:3%">2cm</span><span class="margin" style="bottom:2%;right:3%">2cm</span>
+        <div class="hdr"><div class="crest">BRASÃO<br>DO PAÍS</div><div class="country">NOME COMPLETO DO PAÍS<small>Nome do Comitê</small></div><div class="crest">BRASÃO<br>DO PAÍS</div></div>
+        <div class="body"><div>DESENVOLVIMENTO DA POLÍTICA EXTERNA E RESPOSTA AOS QUESTIONAMENTOS DO GUIA DE ESTUDOS<small>(Preferencialmente 3 a 4 parágrafos)</small></div></div>
+        <div class="sign">Assinatura<br>REPRESENTANTE DO PAÍS JUNTO AO COMITÊ</div>
+      </div>
+      <div class="card">
+        <span class="k">Diretrizes</span><h4>Como elaborar o DPO</h4>
+        <ul><li>Escrito de forma clara e concisa.</li><li>Destaca os principais pontos de vista e interesses do país em cada tópico.</li><li>Ocupa, em geral, uma página.</li><li>Apresenta o brasão de armas ou a bandeira do país.</li><li>Apresenta o logotipo da organização ou agência que é cenário da simulação (o comitê).</li></ul>
+      </div>
+    </div>
+    <div class="note more"><strong>Saiba mais</strong><ul>
+      <li><a href="https://www.gov.br/mre/pt-br" target="_blank" rel="noopener">Ministério das Relações Exteriores</a>: embaixadas, consulados e missões diplomáticas de outros países no Brasil.</li>
+      <li><a href="https://brasil.un.org/pt-br" target="_blank" rel="noopener">Nações Unidas no Brasil</a>: ODS, projetos e ações da ONU no país.</li>
+    </ul></div>
+  </section>
+
+  <section class="block">
+    <h2>Agenda de trabalho</h2>
+    <div class="prose"><p>A agenda organiza os debates para que os temas prioritários sejam tratados de forma estruturada. Pode ser definida pela Mesa Diretora ou construída com os participantes. Recomenda-se ter dois ou três temas principais, com subdivisões.</p></div>
+    <div class="card">
+      <span class="k">Exemplo de agenda · adaptado de Simula ONU – Instituto Global Atitude, 2021</span>
+      <h4>Tema: crise humanitária oriunda de guerras</h4>
+      <ol>
+        <li><b>Questão humanitária</b><ol type="a"><li>Tipos de auxílio à população em áreas sob ataque</li><li>Responsabilidade dos Estados nas missões humanitárias na região</li><li>Possibilidade de retirada de civis</li></ol></li>
+        <li><b>Questões táticas</b><ol type="a"><li>Ações para impedir o avanço terrorista</li><li>Estados com condições e poder de interferir na região</li></ol></li>
+        <li><b>Recuperação</b><ol type="a"><li>Prioridade na reconstrução da região</li><li>Possibilidades de apoio econômico</li></ol></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Estratégias de preparação para a simulação</h2>
+    <h3>Técnicas de pesquisa bibliográfica e digital</h3>
+    <div class="prose"><p>Para construir DPOs, propostas de resolução e emendas, estimule a pesquisa criteriosa. Evite que os alunos busquem tópicos aleatórios na internet. Boas práticas:</p></div>
+    <div class="chips"><span class="chip">Definir uma pergunta central</span><span class="chip">Selecionar fontes confiáveis</span><span class="chip">Organizar as informações</span><span class="chip">Identificar relações de causalidade</span></div>
+    <div class="note tip"><strong>Exemplo</strong><p>Pergunta de pesquisa: “Quais fatores levaram ao conflito X e quais medidas foram tomadas para sua resolução?” A partir dela, o aluno busca dados históricos, estatísticas e relatos oficiais.</p></div>
+    <div class="table-wrap">
+      <table class="tbl-docs">
+        <thead><tr><th>Documento</th><th>Para que serve</th><th>Quando é usado</th><th>Como é feito</th></tr></thead>
+        <tbody>
+          <tr><td>Documento de Posição Oficial (DPO)</td><td>Expressar a posição formal do país sobre a agenda e servir de referência para discursos e propostas.</td><td>Antes da simulação, na fase de preparação e pesquisa.</td><td>Pesquisa com fontes oficiais, acadêmicas e jornalísticas; claro, conciso, uma página, com bandeira ou brasão.</td></tr>
+          <tr><td>Agenda de trabalho</td><td>Definir a sequência dos tópicos e orientar a ordem do dia.</td><td>Antes da simulação ou em colaboração no início do evento.</td><td>Pela Mesa Diretora ou com as delegações; divulgada antes e revisada conforme os interesses.</td></tr>
+          <tr><td>Documentos de trabalho</td><td>Facilitar negociações sobre resoluções, emendas e outros tópicos.</td><td>Durante as sessões, para embasar discussões e propostas.</td><td>Por grupos de delegados; revisados e negociados para refletir os interesses.</td></tr>
+          <tr><td>Propostas de resolução</td><td>Formalizar soluções e decisões sobre os temas debatidos.</td><td>Na fase final das deliberações.</td><td>Com base nos documentos de trabalho; redigidas para alcançar consenso.</td></tr>
+          <tr><td>Documento final de resolução</td><td>Registrar oficialmente as decisões tomadas.</td><td>Ao final das negociações, após a aprovação das propostas.</td><td>Claro e formal, consolida as resoluções aprovadas; a Mesa supervisiona e divulga.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Organização na escrita dos documentos</h3>
+    <ol class="steps">
+      <li><div><b>Coleta de informações</b></div></li>
+      <li><div><b>Criação de esquemas e resumos</b></div></li>
+      <li><div><b>Formulação de argumentos claros</b></div></li>
+      <li><div><b>Revisão e ajustes</b></div></li>
+    </ol>
+    <h3>Elementos e técnicas de negociação</h3>
+    <div class="prose">
+      <p>A negociação é a ferramenta central das simulações. Exige estratégias de argumentação, clareza sobre os próprios interesses e disposição para considerar outras perspectivas. Exemplos de cenários: encerrar um conflito internacional, sanar uma pandemia global, estabelecer novas políticas econômicas.</p>
+      <p>Depois de identificar o interesse central, os participantes formulam objetivos específicos, como cessar-fogo, acordos de reconstrução ou mecanismos de monitoramento. A diplomacia eficaz encontra zonas de interesse comum, forma coalizões ou aplica a estratégia de “dividir para conquistar” para romper grupos coesos.</p>
+    </div>
+    <h3>Oratória, argumentação e escuta ativa</h3>
+    <div class="prose"><p>Boa oratória é saber se conectar com o público. A confiança é a base:</p></div>
+    <div class="chips"><span class="chip">Prepare-se bem</span><span class="chip">Controle a ansiedade</span><span class="chip">Acredite na sua mensagem</span><span class="chip">Contato visual</span><span class="chip">Gestos naturais</span><span class="chip">Postura firme</span></div>
+    <div class="video" data-yt="UYCCmyI9Ngw" data-t="Estratégias para a simulação" data-d="Pesquisa, escrita dos documentos, negociação e oratória."></div>
+  </section>
+
+  <section class="block">
+    <h2>Construção do evento</h2>
+    <div class="prose">
+      <p>A Mesa Diretora organiza o espaço físico, define os tempos de fala e usa instrumentos simbólicos, como o martelinho, que reforçam a formalidade. A abertura com falas institucionais e apresentações especiais estabelece o tom acadêmico e diplomático.</p>
+      <p>A leitura dos DPOs é a primeira manifestação pública de cada delegação. Ela condensa toda a pesquisa e orienta os debates seguintes.</p>
+    </div>
+    <div class="video" data-yt="9EvDIFxeWlY" data-t="Construção do evento" data-d="Organização do espaço, abertura e leitura dos DPOs."></div>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 6
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-6">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="1">
+      <p>Quantas delegações precisam estar presentes para abrir a sessão?</p>
+      <ul><li>Pelo menos 50% das delegações</li><li>Todas as delegações</li><li>Dois terços das delegações</li></ul>
+      <small>O quórum de abertura é de pelo menos 50% das delegações. Em casos excepcionais, pode-se flexibilizar para um terço, com cautela.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>Um delegado se sentiu ofendido durante o debate. O que ele pode levantar?</p>
+      <ul><li>Questão de ordem</li><li>Moção de debate não moderado</li><li>Questão de privilégio pessoal</li></ul>
+      <small>A questão de privilégio pessoal pode ser levantada a qualquer momento por quem se sentir ofendido ou incomodado. A questão de ordem aponta equívocos da Mesa.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Para que serve o debate não moderado?</p>
+      <ul><li>Para garantir que todas as delegações falem, em ordem</li><li>Para discussões livres, negociações e redação de documentos, sem intervenção da Mesa</li><li>Para a votação final da resolução</li></ul>
+      <small>O debate não moderado suspende a lista de oradores para que as delegações negociem e escrevam documentos.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>Que maioria é exigida para aprovar resoluções e moções estratégicas?</p>
+      <ul><li>Maioria simples</li><li>Consenso</li><li>Maioria qualificada, de 2/3 dos presentes</li></ul>
+      <small>Resoluções pedem maioria qualificada (2/3 dos presentes). A maioria simples serve para questões procedimentais.</small>
+    </div>
+  </section>
+</article>
+
+<!-- M7 -->
+<article class="mod" data-mod="7" data-title="Simulações ONU" data-sum="Delegação brasileira, cronograma das 15 aulas e a culminância.">
+  <header class="mod-head">
+    <div class="eyebrow">Módulo 07</div>
+    <h1>Simulações ONU</h1>
+    <p class="lede">A delegação brasileira, a linha do tempo do semestre e do evento, as regras da simulação e os formatos de simulação de encerramento. Com essa base, os participantes podem estruturar estratégias e se preparar para uma simulação bem-sucedida.</p>
+  </header>
+
+  <section class="block">
+    <h2>Delegação brasileira</h2>
+    <div class="prose">
+      <p>A escolha das delegações deve refletir a realidade dos debates internacionais. O Brasil tem presença constante nas negociações globais, o que permite aos alunos analisar questões sob uma perspectiva nacional e conectar a diplomacia brasileira à BNCC.</p>
+      <p>A simulação mostra a atuação do Brasil em temas como segurança alimentar e mudanças climáticas e estimula a interdisciplinaridade com História, Geografia, Tecnologia e Engenharia.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Linha do tempo do semestre</h2>
+    <div class="prose"><p>Cada aula avança no nível de complexidade: de simulações lúdicas a práticas intermediárias, até a simulação final.</p></div>
+    <div class="lessons">
+      <div class="card"><span class="k">Unidade I</span>
+        <ol>
+          <li><span class="a">Aula 1</span><div><b>Apresentação do MONUEM</b><span>Introdução ao projeto, dinâmica de integração.</span></div></li>
+          <li><span class="a">Aula 2</span><div><b>Estado e política</b><span>Conceitos de Estado e simulação lúdica.</span></div></li>
+          <li><span class="a">Aula 3</span><div><b>Sistema internacional e RI</b><span>Poder, guerra e simulação de relações entre Estados.</span></div></li>
+          <li><span class="a">Aula 4</span><div><b>Estrutura da ONU</b><span>Mapa conceitual do sistema ONU.</span></div></li>
+        </ol>
+      </div>
+      <div class="card"><span class="k">Unidade II</span>
+        <ol>
+          <li><span class="a">Aula 5</span><div><b>Oratória e argumentação</b><span>Técnicas de fala, formação de delegações e definição de tema.</span></div></li>
+          <li><span class="a">Aula 6</span><div><b>Regras de simulação</b><span>Normas e condutas com simulação intermediária.</span></div></li>
+          <li><span class="a">Aula 7</span><div><b>Questões e moções</b><span>Uso prático de moções e gestão de debate.</span></div></li>
+          <li><span class="a">Aula 8</span><div><b>Tipos de debate</b><span>Debates moderados e não moderados.</span></div></li>
+          <li><span class="a">Aula 9</span><div><b>Documentos oficiais</b><span>Elaboração de documentos nas simulações.</span></div></li>
+        </ol>
+      </div>
+      <div class="card"><span class="k">Unidade III</span>
+        <ol>
+          <li><span class="a">Aulas 10–11</span><div><b>Temática da simulação</b><span>Simulações intermediárias com foco temático.</span></div></li>
+          <li><span class="a">Aula 12</span><div><b>Documento de Posição Oficial</b><span>Produção e orientação dos DPOs.</span></div></li>
+          <li><span class="a">Aula 13</span><div><b>Agenda de trabalho</b><span>Pautas para a simulação final.</span></div></li>
+          <li><span class="a">Aula 14</span><div><b>Plantão de dúvidas</b><span>Reforço e esclarecimento final.</span></div></li>
+          <li class="final"><span class="a">Aula 15</span><div><b>Culminância</b><span>Simulação de encerramento com todo o conteúdo.</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="video" data-yt="m96BUSkH8dY" data-t="A linha do tempo do MONUEM" data-d="Como o semestre se organiza até a culminância."></div>
+  </section>
+
+  <section class="block">
+    <h2>Linha do tempo do evento</h2>
+    <ol class="event">
+      <li><b>Discursos oficiais</b><span>Abertura do evento.</span></li>
+      <li><b>Leitura dos DPOs</b><span>Primeira fala de cada delegação.</span></li>
+      <li><b>Verificação do quórum</b><span>Abertura formal da sessão.</span></li>
+      <li><b>Moção ou questão</b><span>Apresentação de moções e questões.</span></li>
+      <li><b>Debate</b><span>Lista, moderado e não moderado.</span></li>
+      <li><b>Sistematização e votação</b><span>Resolução final e votação.</span></li>
+      <li><b>Encerramento</b><span>Resultado da simulação.</span></li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Regras e procedimentos da simulação</h2>
+    <div class="prose"><p>Ao longo dos módulos, os estudantes conheceram as regras, os procedimentos e as estruturas das simulações. Na atividade final, as delegações devem aplicá-los corretamente, tanto para o bom andamento da dinâmica quanto para entender como esses procedimentos funcionam nos eventos oficiais da ONU.</p></div>
+    <div class="video" data-yt="fZS9uZMmw1s" data-t="Regras e procedimentos da simulação" data-d="A importância das regras na simulação final."></div>
+  </section>
+
+  <section class="block">
+    <h2>Formatos de simulações de encerramento</h2>
+    <div class="grid">
+      <div class="card"><span class="k">Países · Internacional · Resolução</span><h4>Modelo das Nações Unidas clássico</h4><ul><li>Alunos representam países em órgãos como Assembleia Geral, Conselho de Segurança, OMS ou OMC.</li><li>Os comitês têm temas específicos, com as mesmas regras.</li><li>Exige conhecer a política internacional, alianças e oponentes.</li><li>Usa o DPO e culmina em resoluções diplomáticas.</li></ul></div>
+      <div class="card"><span class="k">Partidos · Nacional · Projeto de lei</span><h4>Modelo Parlamentar</h4><ul><li>Simula Câmaras ou Senados, com grupos representando partidos.</li><li>Temas nacionais: segurança, saúde, habitação, proteção de dados.</li><li>Exige estudo do sistema legislativo e dos partidos.</li><li>Projetos de lei, debates e votações; DPO adaptado à lógica partidária.</li></ul></div>
+      <div class="card"><span class="k">Organizadores · Coordenação</span><h4>Mesa Diretora</h4><ul><li>Controla o tempo de fala e a ordem de inscrição.</li><li>Reconhece delegações e conduz moções e votações.</li><li>Zela pelo decoro e decide sobre questões de ordem, dúvida ou privilégio.</li><li>Aplica sanções e coordena os tipos de debate.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Fechamento do curso</h2>
+    <div class="prose"><p>Para encerrar, uma reflexão sobre os aprendizados do curso e sugestões para aplicar o MONUEM na sua realidade escolar.</p></div>
+    <div class="video" data-yt="IZ0aCSTnGVE" data-t="Fechamento do curso" data-d="Aprendizados e sugestões para a sua realidade escolar."></div>
+  </section>
+  <!-- EXERCÍCIOS DO MÓDULO 7
+       Para editar: troque o texto da pergunta, das alternativas e da explicação.
+       data-ok = número da alternativa correta (1 = primeira, 2 = segunda, 3 = terceira). -->
+  <section class="practice" id="pratique-7">
+    <header class="practice-head">
+      <h2>Pratique</h2>
+      <p>Perguntas rápidas sobre este módulo. Responda a todas para concluir o módulo.</p>
+    </header>
+    <div class="q" data-ok="1">
+      <p>No evento, qual é a primeira manifestação pública de cada delegação?</p>
+      <ul><li>A leitura do Documento de Posição Oficial (DPO)</li><li>A votação da resolução</li><li>O debate não moderado</li></ul>
+      <small>Depois dos discursos oficiais de abertura, cada delegação lê o seu DPO, que orienta os debates seguintes.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>O que caracteriza o Modelo Parlamentar de simulação?</p>
+      <ul><li>Os alunos representam países em órgãos da ONU</li><li>Grupos representam partidos e debatem projetos de lei sobre temas nacionais</li><li>Os alunos atuam como juízes de uma corte internacional</li></ul>
+      <small>No Modelo Parlamentar, a turma simula Câmaras ou Senados, com grupos representando partidos.</small>
+    </div>
+    <div class="q" data-ok="3">
+      <p>Qual destas é uma função da Mesa Diretora?</p>
+      <ul><li>Escrever os DPOs das delegações</li><li>Representar o Brasil nas votações</li><li>Controlar o tempo de fala, conduzir moções e votações e zelar pelo decoro</li></ul>
+      <small>A Mesa Diretora coordena a simulação: tempo de fala, ordem de inscrição, moções, votações, decoro e sanções.</small>
+    </div>
+    <div class="q" data-ok="2">
+      <p>Em que aula do semestre acontece a culminância?</p>
+      <ul><li>Aula 8</li><li>Aula 15</li><li>Aula 1</li></ul>
+      <small>A culminância, simulação de encerramento com todo o conteúdo, é a aula 15.</small>
+    </div>
+  </section>
+</article>
+
+      <nav class="pager" id="pager" aria-label="Navegação entre módulos"></nav>
+    </main>
+  </div>
+</div>
+
+<!-- ================= CERTIFICADO ================= -->
+<div class="view" id="v-cert" hidden>
+  <section class="cert-band">
+    <div class="wrap">
+      <!-- Ainda falta concluir algum módulo -->
+      <div class="cert-todo" id="certTodo">
+        <span class="kicker"><i data-ic="award"></i>Certificado</span>
+        <h1>Seu certificado sai quando você concluir os 7 módulos</h1>
+        <p>Um módulo fica concluído quando você abre o conteúdo e responde aos exercícios do final. O que já foi feito aparece marcado.</p>
+        <ol class="cert-list" id="certList"></ol>
+      </div>
+
+      <!-- Curso concluído: nome e certificado -->
+      <div class="cert-ready" id="certReady" hidden>
+        <div class="cert-form-wrap">
+          <span class="kicker"><i data-ic="award"></i>Certificado</span>
+          <h1>Você concluiu o curso</h1>
+          <p>Escreva o seu nome como ele deve aparecer no certificado. Depois, imprima ou salve em PDF.</p>
+          <form class="cert-form" id="certForm" novalidate>
+            <label for="certName">Nome completo</label>
+            <div class="pw-row"><i data-ic="user"></i><input id="certName" type="text" autocomplete="name" maxlength="80" placeholder="Ex.: Maria da Silva Santos" required></div>
+            <p class="login-err" id="certErr" role="alert" hidden><i data-ic="alert"></i>Escreva o seu nome para gerar o certificado.</p>
+            <button class="btn btn-primary btn-wide" type="submit"><i data-ic="file"></i>Imprimir ou salvar em PDF</button>
+            <small class="cert-hint">Na janela de impressão, escolha “Salvar como PDF” para guardar o arquivo.</small>
+          </form>
+        </div>
+
+        <!-- O texto do certificado pode ser editado aqui.
+             data-horas: escreva a carga horária (ex.: "20") para ela aparecer no texto. Vazio = não aparece. -->
+        <div class="cert-paper" id="certPaper" data-horas="">
+          <div class="cp-in">
+            <div class="cp-top"><span class="cp-logo"><i data-ic="globe"></i></span><span>MONUEM/ERESP</span></div>
+            <p class="cp-kind">Certificado de conclusão</p>
+            <p class="cp-lead">Certificamos que</p>
+            <p class="cp-name" data-cert="nome">Seu nome aparece aqui</p>
+            <p class="cp-text">concluiu o <b>Curso MONUEM/ERESP</b>, sobre o Modelo das Nações Unidas para Universidades e para o Ensino Médio, com 7 módulos de conteúdo, videoaulas e exercícios de prática<span data-cert="horas"></span>.</p>
+            <div class="cp-foot">
+              <div><b data-cert="data"></b><small>Data de emissão</small></div>
+              <div><b>MONUEM/ERESP</b><small>Modelo das Nações Unidas para o Ensino Médio</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BUSCA ================= -->
+<div class="search-ov" id="searchOv" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Buscar no site">
+    <div class="search-in">
+      <i data-ic="search"></i>
+      <input id="searchInput" type="search" placeholder="Buscar módulos, seções, vídeos e textos…" autocomplete="off" aria-controls="searchRes">
+      <kbd id="searchClose">Esc</kbd>
+    </div>
+    <div class="search-res" id="searchRes" role="listbox"></div>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd>navegar</span><span><kbd>Enter</kbd>abrir</span><span><kbd>Esc</kbd>fechar</span></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span><i data-ic="globe"></i><b>MONUEM/ERESP</b> · Modelo das Nações Unidas para Universidades e para o Ensino Médio</span>
+    <a href="assets/ebook-monuem.pdf" target="_blank" rel="noopener"><i data-ic="file"></i>E-book do curso (PDF)</a>
+    <!-- Créditos de produção -->
+    <p class="credits">Conteúdo da página baseado no kit didático <i>Metodologia MONUEM: Modelo das Nações Unidas</i> (ERESP/FUNAG), com produção, coordenação e edição de Stella Christina Schrijnemaekers (São Paulo, 2025).</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
